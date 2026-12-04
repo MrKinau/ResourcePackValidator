@@ -1,4 +1,4 @@
-FROM maven:latest as builder
+FROM maven:3-eclipse-temurin-25 AS builder
 WORKDIR /srv/build
 COPY . .
 RUN mvn package
