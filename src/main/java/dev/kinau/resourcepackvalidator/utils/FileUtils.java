@@ -127,6 +127,7 @@ public class FileUtils {
     }
 
     public static boolean modelExists(OverlayNamespace defaultNamespace, String relPath, AssetDictionary assetDictionary) {
+        if (relPath.endsWith(".json")) return false;
         return relPath.startsWith("builtin/") || fileExists(Directory.MODELS, defaultNamespace, relPath, ".json", s -> FileUtils.isVanillaModel(s, assetDictionary));
     }
 
